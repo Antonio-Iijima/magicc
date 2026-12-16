@@ -2,15 +2,17 @@
 
 ### Table of Contents
 
-- [How to Use Banter](#how-to-use-banter)
-  - [Datatypes](#datatypes)
-  - [Operators](#operators)
-  - [Printing](#printing)
-  - [Assignment](#assignment)
-  - [Conditionals](#conditionals)
-  - [Output](#output)
-  - [Goto](#goto)
-  - [Comments](#comments)
+- [Banter Documentation](#banter-documentation)
+    - [Table of Contents](#table-of-contents)
+  - [How to Use Banter](#how-to-use-banter)
+    - [Datatypes](#datatypes)
+    - [Operators](#operators)
+    - [Printing](#printing)
+    - [Assignment](#assignment)
+    - [Conditionals](#conditionals)
+    - [Output](#output)
+    - [Goto](#goto)
+    - [Comments](#comments)
 
 ## How to Use Banter
 
@@ -22,13 +24,13 @@ Banter has three datatypes: numbers (integers or floating-point), bools (True or
 
 ### Operators
 
-The following six arithmetic functions are supported: +, -, / (floating-point division), // (floor division), *, and % (modulus). Parentheses can be used to specify operator precedence.
+The following six arithmetic functions are supported: +, -, / (floating-point division), // (floor division), *, and % (modulus). Parentheses can be used to override operator precedence.
 Valid comparisons are >, >=, <, <=, == (is equal?), and != (is not equal?).
 The + operator is overloaded and serves as both scalar addition and string concatenation.
 
 ### Printing
 
-`print` statements simply print their output to the terminal.
+`print` statements simply print their input to the terminal.
 
 ```
 print "Hello World"
