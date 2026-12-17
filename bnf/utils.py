@@ -115,6 +115,9 @@ def tree(node, level: int = 0):
     else: print(level * " ", level, node)
 
 
+def temp(*path: str) -> str: return os.path.join(CONFIG.paths.temp, *path)
+
+
 
 if __name__ == "__main__":
     regularize(sys.argv[-1])

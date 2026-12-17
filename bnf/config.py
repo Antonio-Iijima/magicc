@@ -23,13 +23,17 @@ class DotDict(dict):
 class Config(DotDict):
     def __init__(self, filename: str = "config.json", indent: int = 3):
         root = os.path.dirname(__file__)
+        temp = os.path.join(os.path.dirname(root), "temp")
         config = os.path.join(root, filename)
         
         with open(config) as file:
             super().__init__(json.load(file))
 
         self.paths.root = root
+        self.paths.temp = temp
         self.paths.config = config
+        self.paths.output = os.path.join(root, "output")
+
         self.indent = indent
 
 

@@ -19,7 +19,8 @@
       "language": "/home/ai/github/magicc/languages/banter",
       "output": "/home/ai/github/magicc/bnf/output",
       "lib": ".lib",
-      "metacompiler": ".bnf"
+      "metacompiler": ".bnf",
+      "temp": "/home/ai/github/magicc/temp"
    },
    "formatting": {
       "indent": "INDENTATION_MARKER",

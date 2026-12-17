@@ -40,23 +40,26 @@ def main(path: str|None, implementation: str, backup: bool, restore: bool, **fla
     if CONFIG.flags.onefile:
 
         CONFIG.save()
-        
+
         pyi.run([
-            "main.py",
+            temp("main.py"),
             "--onefile",
             f"--name={CONFIG.language}",
-            "--add-data", "config.json:."
+            "--add-data", f"{temp("config.json")}:.",
+            "--distpath", f"{temp("dist")}"
         ])
         
-        shutil.rmtree("build")
-        os.remove(f"{CONFIG.language}.spec")
         
         stx.generate(
-            prog=f"dist/{CONFIG.language}",
-            output=f"dist/{CONFIG.language}",
+            prog=temp("dist", CONFIG.language),
+            output=os.path.join(os.path.dirname(CONFIG.paths.root), f"{CONFIG.language}"),
             strip=True
         )
-        
+
+        shutil.rmtree(CONFIG.paths.temp)
+        shutil.rmtree("build")
+        os.remove(f"{CONFIG.language}.spec")
+
         print("Done!")
 
 

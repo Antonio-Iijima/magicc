@@ -216,14 +216,26 @@ class __Expr__(__Sequence__):
             else expr
         )
 """
-
-    with open(os.path.join(CONFIG.paths.output, "parserdata.py"), "w") as file:
+    
+    os.mkdir(CONFIG.paths.temp)
+    with open(os.path.join(CONFIG.paths.temp, "parserdata.py"), "w") as file:
         file.write(AST)
-    with open(os.path.join(CONFIG.paths.output, "evaluation.py"), "w") as file:
+    with open(os.path.join(CONFIG.paths.temp, "evaluation.py"), "w") as file:
         file.write(EVAL.strip() + "\n")
+    for filename in (
+        "config.json",
+        "config.py",
+        "datatypes.py",
+        "processing.py",
+        "utils.py",
+    ):
+        shutil.copy(
+                os.path.join(CONFIG.paths.root, filename), 
+                os.path.join(CONFIG.paths.temp, filename)
+                )
     shutil.copy(
         os.path.join(CONFIG.paths.root, "template.py"), 
-        os.path.join(CONFIG.paths.output, "main.py")
+        os.path.join(CONFIG.paths.temp, "main.py")
         )
 
 
