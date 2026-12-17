@@ -216,28 +216,39 @@ class __Expr__(__Sequence__):
             else expr
         )
 """
-    
+
+    if os.path.exists(CONFIG.paths.temp): shutil.rmtree(CONFIG.paths.temp)
     os.mkdir(CONFIG.paths.temp)
     with open(os.path.join(CONFIG.paths.temp, "parserdata.py"), "w") as file:
         file.write(AST)
     with open(os.path.join(CONFIG.paths.temp, "evaluation.py"), "w") as file:
         file.write(EVAL.strip() + "\n")
-    for filename in (
+    files = (
         "config.json",
         "config.py",
         "datatypes.py",
+        "main.py",
         "processing.py",
         "utils.py",
-    ):
-        shutil.copy(
-                os.path.join(CONFIG.paths.root, filename), 
+    )
+    
+    provided = set(map(os.path.basename, os.listdir(CONFIG.paths.language)))
+
+    for filename in files:
+        if filename in provided:
+            print("provided", filename)
+            shutil.copy(
+                os.path.join(CONFIG.paths.language, filename), 
                 os.path.join(CONFIG.paths.temp, filename)
                 )
-    shutil.copy(
-        os.path.join(CONFIG.paths.root, "template.py"), 
-        os.path.join(CONFIG.paths.temp, "main.py")
-        )
-
+        else:
+            print("default", filename)
+            remap = { "main.py" : "default_main.py" }
+            shutil.copy(
+                os.path.join(CONFIG.paths.root, remap.get(filename, filename)), 
+                os.path.join(CONFIG.paths.temp, filename)
+                )
+    
 
 
 def p_main_grammar_1(expr):

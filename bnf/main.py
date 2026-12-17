@@ -21,7 +21,6 @@ CONTEXT = dict(help_option_names=['-h', '--help'])
 @cloup.option("-d", "--debug", is_flag=True, help="Run in debug mode.")
 @cloup.option("-v", "--verbose", is_flag=True, help="Allow warning/miscellaneous messages.")
 @cloup.option("-t", "--time", is_flag=True, help="Print compilation time.")
-@cloup.option("-o", "--onefile", is_flag=True, help="Generate single file executable.")
 @cloup.option("-r", "--restore", "restore", is_flag=True, help="Restore saved BNF compilation files.")
 @cloup.option("-b", "--backup", "backup", is_flag=True, help="Backup current BNF compilation files.")
 @cloup.constraint(cloup.constraints.mutually_exclusive, ["restore", "backup"])
@@ -37,30 +36,28 @@ def main(path: str|None, implementation: str, backup: bool, restore: bool, **fla
     with open(os.path.join(path, "syntax.txt")) as file:
         evaluate(file.read())
 
-    if CONFIG.flags.onefile:
+    CONFIG.save()
 
-        CONFIG.save()
+    pyi.run([
+        temp("main.py"),
+        "--onefile",
+        f"--name={CONFIG.language}",
+        "--add-data", f"{temp("config.json")}:.",
+        "--distpath", f"{temp("dist")}"
+    ])
+    
+    
+    stx.generate(
+        prog=temp("dist", CONFIG.language),
+        output=os.path.join(os.path.dirname(CONFIG.paths.root), f"{CONFIG.language}"),
+        strip=True
+    )
 
-        pyi.run([
-            temp("main.py"),
-            "--onefile",
-            f"--name={CONFIG.language}",
-            "--add-data", f"{temp("config.json")}:.",
-            "--distpath", f"{temp("dist")}"
-        ])
-        
-        
-        stx.generate(
-            prog=temp("dist", CONFIG.language),
-            output=os.path.join(os.path.dirname(CONFIG.paths.root), f"{CONFIG.language}"),
-            strip=True
-        )
+    shutil.rmtree(CONFIG.paths.temp)
+    shutil.rmtree("build")
+    os.remove(f"{CONFIG.language}.spec")
 
-        shutil.rmtree(CONFIG.paths.temp)
-        shutil.rmtree("build")
-        os.remove(f"{CONFIG.language}.spec")
-
-        print("Done!")
+    print("Done!")
 
 
 
